@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasir Baso M.IMU - Final Version</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="section-print" class="print-only">
+      <center>
+        <h2 style="margin: 0">Baso M.IMU</h2>
+        <p id="print-waktu" style="font-size: 12px"></p>
+        <hr style="border: 0.5px dashed #000" />
+      </center>
+      <p style="font-size: 14px">Pelanggan: <span id="print-nama"></span></p>
+      <table width="100%" id="print-tabel" style="font-size: 14px"></table>
+      <hr style="border: 0.5px dashed #000" />
+      <div style="text-align: right; font-size: 16px">
+        <strong>Total: <span id="print-total"></span></strong>
+      </div>
+      <center>
+        <p style="margin-top: 20px; font-size: 12px">
+          Terima Kasih atas Kunjungannya!
+        </p>
+      </center>
+    </div>
+
+    <div class="app-window">
+      <header class="main-header">
+        <div class="brand"><h1>Baso M.IMU</h1></div>
+        <div id="date-time" class="time-stamp"></div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('menu')">MENU</button>
+        <button class="tab-btn" onclick="switchTab('antrean')">ANTREAN</button>
+        <button class="tab-btn" onclick="switchTab('laporan')">LAPORAN</button>
+      </nav>
+
+      <main class="content-scroll">
+        <div id="menu-view" class="tab-content">
+          <button class="btn-add-menu" onclick="tambahMenuData()">
+            + Tambah Menu Baru
+          </button>
+          <div class="grid-menu" id="container-menu"></div>
+        </div>
+
+        <div id="antrean-view" class="tab-content" style="display: none">
+          <h3>Daftar Antrean</h3>
+          <div id="container-antrean"></div>
+        </div>
+
+        <div id="laporan-view" class="tab-content" style="display: none">
+          <div class="stat-card">
+            <p>Total Pendapatan Hari Ini</p>
+            <h2 id="total-omzet">Rp 0</h2>
+          </div>
+          <h3>Riwayat Transaksi</h3>
+          <div id="container-riwayat"></div>
+        </div>
+      </main>
+
+      <section class="checkout-panel">
+        <input
+          type="text"
+          id="nama-pelanggan"
+          placeholder="Nama Pelanggan..."
+          class="input-nama"
+        />
+
+        <div class="cart-box">
+          <div id="list-keranjang"></div>
+        </div>
+
+        <div class="payment-section">
+          <div class="row-total">
+            <span>Total</span><span id="label-total">Rp 0</span>
+          </div>
+          <div class="row-input">
+            <span>Bayar</span
+            ><input type="number" id="uang-bayar" oninput="hitungKembalian()" />
+          </div>
+          <div class="row-input">
+            <span>Kembali</span
+            ><span id="label-kembalian" class="highlight">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-orange" onclick="masukkanKeAntrean()">
+            ANTREAN
+          </button>
+          <button class="btn-green" onclick="prosesBayarCetak()">
+            BAYAR & CETAK
+          </button>
+        </div>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
